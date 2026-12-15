@@ -60,7 +60,7 @@
   /* Demo */
   .demo{background:var(--bg-alt)}
   .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:10px}
-  @media(max-width:860px){.demo-grid{grid-template-columns:1fr}}
+  @media(max-width:860px){.demo-grid{grid-template-columns:minmax(0,1fr);gap:18px}.demo-grid>div:first-child{display:contents}.demo-grid h2{order:-2;margin:0}.demo-grid .video-box{order:-1}.demo{padding-top:48px}}
   .video-box{display:flex;justify-content:center}
   .video-box .instagram-media{min-width:280px!important;max-width:400px!important;width:100%!important}
   .checks{list-style:none;margin-top:22px}
