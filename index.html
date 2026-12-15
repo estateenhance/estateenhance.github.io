@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estateenhance | AI Listing Videos from Your Photos in 24 Hours</title>
+<meta name="description" content="Turn your listing photos into a polished 80-second property video in 24 hours. $35 per video. Your first video is free.">
+<meta property="og:title" content="Estateenhance | Listing videos from your photos in 24 hours">
+<meta property="og:description" content="Send your listing photos, get a scroll-stopping video back in 24 hours. $35 per video. First one is free.">
+<style>
+  :root{
+    --ink:#14213d; --ink-soft:#4a5568; --accent:#c8963e; --accent-dark:#a87a2a;
+    --bg:#ffffff; --bg-alt:#f6f4ef; --line:#e6e1d6; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  section{padding:80px 0}
+  h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+  h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+  .lead{color:var(--ink-soft);font-size:19px;max-width:640px}
+  .center{text-align:center}.center .lead{margin:0 auto}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:15px 28px;border-radius:999px;border:0;font-size:17px;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--accent-dark)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo img{height:36px;width:auto}
+  .logo span{color:var(--accent)}
+  nav a{text-decoration:none;margin-left:22px;font-size:15px;color:var(--ink-soft)}
+  nav a.btn{color:#fff;padding:10px 18px;font-size:15px}
+  @media(max-width:700px){nav a:not(.btn){display:none}}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#14213d 0%,#24365e 60%,#3a4a6b 100%);color:#fff;padding:96px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+  .eyebrow{display:inline-block;background:rgba(200,150,62,.18);color:#f1d29b;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+  .hero h1{font-size:clamp(36px,5.5vw,56px);margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:#f1c27a}
+  .hero p{font-size:20px;color:#d7deea;margin-bottom:32px;max-width:560px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-points{list-style:none;margin-top:30px;display:flex;gap:24px;flex-wrap:wrap;color:#c3cde0;font-size:15px}
+  .hero-points li::before{content:"✓ ";color:#f1c27a;font-weight:700}
+  .hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:30px}
+  .hero-card .price{font-size:52px;font-weight:800}
+  .hero-card .price small{font-size:18px;font-weight:500;color:#c3cde0}
+  .hero-card ul{list-style:none;margin:18px 0 0}
+  .hero-card li{padding:9px 0;border-top:1px solid rgba(255,255,255,.12);color:#e2e8f0}
+
+  /* Demo */
+  .demo{background:var(--bg-alt)}
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:10px}
+  @media(max-width:860px){.demo-grid{grid-template-columns:1fr}}
+  .video-box{display:flex;justify-content:center}
+  .video-box .instagram-media{min-width:280px!important;max-width:400px!important;width:100%!important}
+  .checks{list-style:none;margin-top:22px}
+  .checks li{padding:8px 0 8px 32px;position:relative}
+  .checks li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff}
+  .step .num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:19px}
+  .step h3{font-size:21px;margin-bottom:8px}
+  .step p{color:var(--ink-soft)}
+
+  /* Pricing */
+  .pricing{background:var(--bg-alt)}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,340px));gap:24px;justify-content:center;margin-top:44px}
+  @media(max-width:960px){.plans{grid-template-columns:minmax(0,420px)}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;text-align:left}
+  .plan.featured{border:2px solid var(--accent);position:relative}
+  .plan .tag{position:absolute;top:-14px;left:30px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+  .plan h3{font-size:20px;margin-bottom:6px}
+  .plan .amt{font-size:46px;font-weight:800;margin:6px 0}
+  .plan .amt small{font-size:17px;font-weight:500;color:var(--ink-soft)}
+  .plan ul{list-style:none;margin:18px 0 26px}
+  .plan li{padding:7px 0;border-top:1px solid var(--line);color:var(--ink-soft)}
+  .plan .btn{width:100%;text-align:center}
+
+  /* Free offer + form */
+  .offer{background:var(--ink);color:#fff}
+  .offer .lead{color:#c3cde0}
+  .offer-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  @media(max-width:860px){.offer-grid{grid-template-columns:1fr}}
+  .offer h2{color:#fff}
+  .offer ol{margin:22px 0 0 20px;color:#d7deea}
+  .offer ol li{padding:6px 0}
+  .offer .mail{margin-top:26px;padding:18px 20px;border-radius:var(--radius);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#d7deea}
+  .offer .mail a{color:#f1c27a;font-weight:600}
+  form{background:#fff;color:var(--ink);border-radius:18px;padding:30px}
+  form h3{font-size:22px;margin-bottom:4px}
+  form .note{color:var(--ink-soft);font-size:14px;margin-bottom:18px}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input,textarea{width:100%;padding:12px 14px;border:1px solid #cfd6e1;border-radius:10px;font:inherit;font-size:16px}
+  input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  textarea{min-height:90px;resize:vertical}
+  form .btn{width:100%;margin-top:20px}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:40px auto 0}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{font-weight:600;cursor:pointer;font-size:18px;list-style:none}
+  summary::after{content:"+";float:right;color:var(--accent);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink-soft);margin-top:10px}
+
+  footer{background:#0e1830;color:#a9b4c8;padding:44px 0;font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  footer a{color:#e2e8f0;text-decoration:none;margin-right:18px}
+  footer a:hover{color:#f1c27a}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <!-- LOGO: replace the text below with <img src="logo.png" alt="Estateenhance"> when the new logo is ready -->
+    <a href="#" class="logo">Estate<span>enhance</span></a>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#free" class="btn">Get a free video</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For real estate agents in the U.S.</span>
+      <h1>Your listing photos, turned into a <em>video buyers watch</em>.</h1>
+      <p>Send us the photos you already have. Within 24 hours you get a polished, 80-second listing video ready for Instagram, Facebook, YouTube and the MLS. No filming, no shoot day, no editing.</p>
+      <div class="ctas">
+        <a href="#free" class="btn">Get your first video free</a>
+        <a href="#demo" class="btn btn-ghost">Watch a sample</a>
+      </div>
+      <ul class="hero-points">
+        <li>Delivered in 24 hours</li>
+        <li>$35 per video</li>
+        <li>No contract</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <div class="price">$35 <small>/ listing video</small></div>
+      <ul>
+        <li>About 1 min 20 sec, made from your photos</li>
+        <li>Smooth AI camera motion on every shot</li>
+        <li>Music, address and your contact info</li>
+        <li>Vertical or horizontal format</li>
+        <li><strong>First video free</strong>, so you can judge it yourself</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap demo-grid">
+    <div>
+      <h2>See what your photos become</h2>
+      <p class="lead">This video was made only from standard listing photos. Our AI adds gentle camera movement to each still image, then we edit everything into one smooth walkthrough.</p>
+      <ul class="checks">
+        <li>Listings with video get far more views and engagement on social media</li>
+        <li>Works with the photos from your photographer or your phone</li>
+        <li>Ready to post the same day you list</li>
+        <li>Great for new listings, open houses, price drops and "just sold" posts</li>
+      </ul>
+    </div>
+    <div class="video-box">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DXKJLmtkrtd/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;margin:0;padding:0;">
+        <a href="https://www.instagram.com/reel/DXKJLmtkrtd/" target="_blank" rel="noopener" style="display:block;padding:40px 20px;text-align:center;color:#14213d;font-weight:600;">▶ Watch the sample video on Instagram</a>
+      </blockquote>
+      <script async src="https://www.instagram.com/embed.js"></script>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap center">
+    <h2>How it works</h2>
+    <p class="lead">Three simple steps. You never have to leave your inbox.</p>
+    <div class="steps" style="text-align:left">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Send your photos</h3>
+        <p>Email 15 to 30 listing photos, or share a link (Google Drive, Dropbox or your listing page). Add the address and anything you want highlighted.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>We create your video</h3>
+        <p>AI brings each photo to life with smooth camera motion. We edit it into an 80-second video with music, text and your branding.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Post it within 24 hours</h3>
+        <p>You receive a download link within 24 hours. Want a change? Tell us and we will fix it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap center">
+    <h2>Simple pricing</h2>
+    <p class="lead">Try it free first. Pay only when you love the result.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>First video</h3>
+        <div class="amt">Free</div>
+        <p style="color:var(--ink-soft)">See the quality on your own listing before you spend a dollar.</p>
+        <ul>
+          <li>One full listing video</li>
+          <li>Delivered in 24 hours</li>
+          <li>No credit card needed</li>
+        </ul>
+        <a href="#free" class="btn">Claim free video</a>
+      </div>
+      <div class="plan featured">
+        <span class="tag">Per listing</span>
+        <h3>Listing video</h3>
+        <div class="amt">$35 <small>/ video</small></div>
+        <p style="color:var(--ink-soft)">Everything you need to market a listing on social media.</p>
+        <ul>
+          <li>About 1 min 20 sec</li>
+          <li>Music, address and contact details</li>
+          <li>Vertical (Reels/TikTok) or horizontal</li>
+          <li>Delivered in 24 hours</li>
+          <li>Revisions included</li>
+        </ul>
+        <a href="#free" class="btn">Order a video</a>
+      </div>
+      <div class="plan">
+        <h3>5-video pack</h3>
+        <div class="amt">$149 <small>/ 5 videos</small></div>
+        <p style="color:var(--ink-soft)">About $30 per video. Use them on any listings you like.</p>
+        <ul>
+          <li>Save $26 versus single videos</li>
+          <li>Same quality and 24-hour delivery</li>
+          <li>Revisions included</li>
+        </ul>
+        <a href="#free" class="btn">Get the pack</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="free">
+  <div class="wrap offer-grid">
+    <div>
+      <h2>Get your first video free</h2>
+      <p class="lead">Pick any listing, active or sold. We will turn it into a video at no cost so you can see the result for yourself.</p>
+      <ol>
+        <li>Fill in the form (or just email us)</li>
+        <li>Share your listing photos</li>
+        <li>Get your free video within 24 hours</li>
+      </ol>
+      <div class="mail">
+        Prefer email? Send your photos straight to
+        <a href="mailto:estateenhance@gmail.com?subject=Free%20listing%20video">estateenhance@gmail.com</a>
+        with the property address in the subject line.
+      </div>
+    </div>
+
+    <form action="https://formsubmit.co/estateenhance@gmail.com" method="POST">
+      <h3>Request your free video</h3>
+      <p class="note">We reply within a few hours.</p>
+      <input type="hidden" name="_subject" value="New free video request from the website">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+
+      <label for="name">Your name</label>
+      <input id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required>
+
+      <label for="brokerage">Brokerage (optional)</label>
+      <input id="brokerage" name="brokerage">
+
+      <label for="address">Property address</label>
+      <input id="address" name="property_address" required>
+
+      <label for="photos">Link to your photos</label>
+      <input id="photos" name="photos_link" placeholder="Google Drive, Dropbox, Zillow or MLS link">
+
+      <label for="notes">Anything we should highlight? (optional)</label>
+      <textarea id="notes" name="notes" placeholder="e.g. new kitchen, pool, vertical format for Reels"></textarea>
+
+      <button type="submit" class="btn">Send my request</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="center">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need to film anything?</summary>
+        <p>No. We only need the still photos you already have for the listing. Our AI adds the camera motion.</p>
+      </details>
+      <details>
+        <summary>How many photos should I send?</summary>
+        <p>15 to 30 photos works best. Fewer is fine too, the video will just be a little shorter.</p>
+      </details>
+      <details>
+        <summary>How fast will I get my video?</summary>
+        <p>Within 24 hours of receiving your photos, usually sooner.</p>
+      </details>
+      <details>
+        <summary>Can you add my logo and contact info?</summary>
+        <p>Yes. Send your logo, name and phone number and we will add them to the opening and closing frames.</p>
+      </details>
+      <details>
+        <summary>What if I want changes?</summary>
+        <p>Just reply with what you would like changed. Revisions are included.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Your first video is free. After that we send a simple invoice ($35 per video, or $149 for a 5-video pack) once you are happy with it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff">Estateenhance</strong> · AI listing videos for real estate agents<br>
+      <a href="mailto:estateenhance@gmail.com">estateenhance@gmail.com</a>
+    </div>
+    <div>
+      <a href="https://www.instagram.com/estateenhance.video/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=100092278842120" target="_blank" rel="noopener">Facebook</a>
+      <a href="mailto:estateenhance@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
