@@ -128,6 +128,7 @@
   .ba .lbl.b{left:12px}.ba .lbl.a{right:12px;background:var(--accent)}
   .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
   .ba input:focus-visible ~ .knob{outline:3px solid var(--accent)}
+  .ba-item[data-k=reno]{grid-column:1/-1}
   .ba-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
   .ba-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:3px}
   .ba-nav button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -178,14 +179,14 @@
     </div>
     <div class="hero-show">
       <div class="ba" id="hero-ba">
-        <img class="after" src="img/staging-1-after.jpg" alt="Virtual staging, after editing">
-        <img class="before" src="img/staging-1-before.jpg" alt="Virtual staging, before editing">
+        <img class="after" src="img/reno-1-after.jpg" alt="Virtual renovation drone photo, after editing">
+        <img class="before" src="img/reno-1-before.jpg" alt="Virtual renovation drone photo, before editing">
         <span class="lbl b">Before</span><span class="lbl a">After</span>
         <div class="line"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         <div class="knob">&#8596;</div>
       </div>
-      <div class="tag"><strong>Virtual staging</strong>Empty room to move-in ready, $5 / photo</div>
+      <div class="tag"><strong>Virtual renovation</strong>Plain backyard to resort-style pool</div>
       <p class="hint">Drag the slider to compare</p>
     </div>
   </div>
@@ -217,6 +218,22 @@
     <h2>Better photos make better videos</h2>
     <p class="lead">Before your video is made, we can also polish the photos themselves. Drag the slider on each image to compare.</p>
     <div class="ba-grid">
+      <div class="ba-item" data-k="reno" data-n="3">
+        <div class="ba">
+          <img class="after" src="img/reno-1-after.jpg" alt="Virtual renovation, after editing">
+          <img class="before" src="img/reno-1-before.jpg" alt="Virtual renovation, before editing">
+          <span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="line"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Virtual renovation">
+          <div class="knob">&#8596;</div>
+        </div>
+        <div class="ba-nav">
+          <button type="button" class="prev" aria-label="Previous example">&#8249;</button>
+          <span class="count">1 / 3</span>
+          <button type="button" class="next" aria-label="Next example">&#8250;</button>
+        </div>
+        <div class="ba-cap"><h3>Virtual renovation</h3><p>Show buyers what the property could become: a new pool, patio or landscaping, rendered right into your drone and exterior shots.</p></div>
+      </div>
       <div class="ba-item" data-k="staging" data-n="5">
         <div class="ba">
           <img class="after" src="img/staging-1-after.jpg" alt="Virtual staging, after editing">
