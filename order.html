@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order | Estateenhance</title>
+<meta name="description" content="Order AI listing videos and real estate photo editing from Estateenhance.">
+<meta name="robots" content="noindex">
+<style>
+  :root{--ink:#14213d;--ink-soft:#4a5568;--accent:#c8963e;--accent-dark:#a87a2a;--bg-alt:#f6f4ef;--line:#e6e1d6}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg-alt);line-height:1.55;font-size:16px}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  header .in{max-width:760px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}
+  header a.back{color:var(--ink-soft);font-size:15px;text-decoration:none}
+  main{max-width:760px;margin:0 auto;padding:36px 20px 70px}
+  h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin-bottom:8px}
+  .sub{color:var(--ink-soft);margin-bottom:26px}
+  .hello{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin-bottom:22px;display:none}
+  form,.done{background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(20,33,61,.06)}
+  fieldset{border:0;margin-bottom:26px}
+  legend{font-weight:800;font-size:19px;margin-bottom:12px}
+  label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cfd6e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  textarea{min-height:90px;resize:vertical}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+  .item{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:end;margin-bottom:10px}
+  .item label{margin-top:0}
+  .rm{height:48px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+  .rm:hover{color:#b42318;border-color:#b42318}
+  .add{border:1px dashed var(--accent);background:transparent;color:var(--accent-dark);font-weight:700;padding:11px 16px;border-radius:10px;cursor:pointer;font-size:15px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .total b{font-size:28px}
+  .note{color:var(--ink-soft);font-size:14px;margin-top:6px}
+  .btn{display:block;width:100%;background:var(--accent);color:#fff;border:0;font-weight:700;font-size:17px;padding:16px;border-radius:999px;cursor:pointer;margin-top:6px}
+  .btn:hover{background:var(--accent-dark)}.btn:disabled{opacity:.6;cursor:wait}
+  .done{display:none;text-align:center}
+  .done h2{font-size:28px;margin-bottom:10px}
+  .done p{color:var(--ink-soft);margin-bottom:8px}
+  .done .link{margin-top:18px;background:var(--bg-alt);border-radius:12px;padding:14px;font-size:14px;word-break:break-all}
+  .err{color:#b42318;font-size:14px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="./">Estate<span>enhance</span></a><a class="back" href="./#pricing">&larr; Back to pricing</a></div></header>
+<main>
+  <h1>Place an order</h1>
+  <p class="sub">Pick your services, share your photos, and we deliver within 24 hours. You get one simple invoice at the end of the month.</p>
+  <div class="hello" id="hello"></div>
+
+  <form id="order" action="https://formsubmit.co/estateenhance@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New order from the website">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="next">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="client_code" id="client_code">
+    <input type="hidden" name="items" id="items_field">
+    <input type="hidden" name="estimated_total" id="total_field">
+
+    <fieldset>
+      <legend>1. What do you need?</legend>
+      <div id="items"></div>
+      <button type="button" class="add" id="add">+ Add another service</button>
+      <div class="total"><span>Estimated total</span><b id="total">$0</b></div>
+      <p class="note" id="quote-note" style="display:none">Virtual renovation is quoted per project. We will confirm the price by email before we start.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Your listing</legend>
+      <label for="address">Property address</label>
+      <input id="address" name="property_address" required>
+      <label for="photos">Link to your photos</label>
+      <input id="photos" name="photos_link" type="url" placeholder="Google Drive, Dropbox, Zillow or MLS link" required>
+      <p class="note">Make sure the link can be opened by anyone with the link.</p>
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" placeholder="e.g. vertical format for Reels, highlight the new kitchen, add my logo"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your details</legend>
+      <div class="two">
+        <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      </div>
+      <label for="brokerage">Brokerage (optional)</label>
+      <input id="brokerage" name="brokerage" autocomplete="organization">
+    </fieldset>
+
+    <button type="submit" class="btn" id="submit">Send order</button>
+    <p class="err" id="err">Something went wrong. Please try again, or email your order to estateenhance@gmail.com.</p>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Thank you, your order is in!</h2>
+    <p>We will email you when it is ready, usually within 24 hours.</p>
+    <p>No payment now. Everything you order this month comes on one invoice at the end of the month.</p>
+    <div class="link" id="mylink" style="display:none"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+  const SERVICES = [
+    {id:'video',   name:'Listing video (about 1:20)', price:35,  unit:'video'},
+    {id:'free',    name:'First listing video (free)', price:0,   unit:'video', max:1},
+    {id:'pack5',   name:'5-video pack',               price:149, unit:'pack'},
+    {id:'hdr',     name:'HDR photo editing',          price:0.5, unit:'photo'},
+    {id:'staging', name:'Virtual staging',            price:5,   unit:'photo'},
+    {id:'twilight',name:'Day to twilight',            price:5,   unit:'photo'},
+    {id:'declutter',name:'Declutter / object removal',price:5,   unit:'photo'},
+    {id:'reno',    name:'Virtual renovation',         price:null,unit:'photo'}
+  ];
+  const ENDPOINT = (window.EE_CONFIG && window.EE_CONFIG.endpoint) || '';
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const code = (params.get('c') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  const money = v => '$' + (Math.round(v * 100) / 100).toFixed(v % 1 ? 2 : 0);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const addItem = (sid = 'video', qty = 1) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const n = $('items').children.length + 1;
+    row.innerHTML = `
+      <div><label for="svc${n}">Service</label><select id="svc${n}" class="svc">${SERVICES.map(s =>
+        `<option value="${s.id}">${esc(s.name)} ${s.price === null ? '(quote)' : '- ' + money(s.price) + ' / ' + s.unit}</option>`).join('')}</select></div>
+      <div><label for="qty${n}">Qty</label><input id="qty${n}" class="qty" type="number" min="1" max="500" value="${qty}"></div>
+      <button type="button" class="rm" aria-label="Remove this service">&times;</button>`;
+    row.querySelector('.svc').value = SERVICES.some(s => s.id === sid) ? sid : 'video';
+    row.querySelector('.rm').addEventListener('click', () => { if ($('items').children.length > 1) { row.remove(); calc(); } });
+    row.addEventListener('input', calc);
+    $('items').appendChild(row);
+    calc();
+  };
+
+  const lines = () => [...document.querySelectorAll('.item')].map(r => {
+    const s = SERVICES.find(x => x.id === r.querySelector('.svc').value);
+    let q = Math.max(1, parseInt(r.querySelector('.qty').value, 10) || 1);
+    if (s.max) q = Math.min(q, s.max);
+    return {id:s.id, name:s.name, qty:q, unit_price:s.price, subtotal:s.price === null ? null : s.price * q};
+  });
+
+  function calc() {
+    const ls = lines();
+    $('total').textContent = money(ls.reduce((a, l) => a + (l.subtotal || 0), 0)) + (ls.some(l => l.subtotal === null) ? ' + quote' : '');
+    $('quote-note').style.display = ls.some(l => l.subtotal === null) ? 'block' : 'none';
+  }
+
+  $('add').addEventListener('click', () => addItem('hdr', 10));
+  addItem(params.get('s') || 'video', 1);
+
+  if (code) {
+    $('client_code').value = code;
+    if (ENDPOINT) {
+      fetch(ENDPOINT + '?c=' + encodeURIComponent(code)).then(r => r.json()).then(d => {
+        if (!d || !d.ok) return;
+        if (d.name) $('name').value = d.name;
+        if (d.email) $('email').value = d.email;
+        if (d.brokerage) $('brokerage').value = d.brokerage;
+        $('hello').textContent = `Welcome back${d.name ? ', ' + d.name.split(' ')[0] : ''}! Your details are filled in. Bookmark this page to order again anytime.`;
+        $('hello').style.display = 'block';
+      }).catch(() => {});
+    }
+  }
+
+  $('next').value = location.href.split('#')[0].split('?')[0] + '?sent=1';
+  if (params.get('sent')) { $('order').style.display = 'none'; $('done').style.display = 'block'; }
+
+  $('order').addEventListener('submit', e => {
+    const ls = lines();
+    const total = ls.reduce((a, l) => a + (l.subtotal || 0), 0);
+    $('items_field').value = ls.map(l => `${l.qty} x ${l.name}` + (l.subtotal === null ? ' (quote)' : ` = ${money(l.subtotal)}`)).join('; ');
+    $('total_field').value = money(total) + (ls.some(l => l.subtotal === null) ? ' + quote' : '');
+    if (!ENDPOINT) return; // no backend yet: the form posts by email through FormSubmit
+    e.preventDefault();
+    $('submit').disabled = true; $('err').style.display = 'none';
+    const body = new URLSearchParams(new FormData($('order')));
+    body.set('items_json', JSON.stringify(ls));
+    fetch(ENDPOINT, {method:'POST', mode:'no-cors', body}).then(() => {
+      $('order').style.display = 'none'; $('done').style.display = 'block';
+      if (code) {
+        $('mylink').textContent = 'Your personal order link: ' + location.href.split('#')[0];
+        $('mylink').style.display = 'block';
+      }
+      scrollTo(0, 0);
+    }).catch(() => { $('err').style.display = 'block'; }).finally(() => { $('submit').disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
