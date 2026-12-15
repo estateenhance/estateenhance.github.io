@@ -113,6 +113,21 @@
   details[open] summary::after{content:"–"}
   details p{color:var(--ink-soft);margin-top:10px}
 
+  /* Before/after */
+  .ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px;text-align:left}
+  @media(max-width:760px){.ba-grid{grid-template-columns:minmax(0,1fr)}}
+  .ba{position:relative;aspect-ratio:3/2;border-radius:var(--radius);overflow:hidden;background:#ddd;--pos:50%;user-select:none;touch-action:pan-y}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .ba .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .ba .line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);pointer-events:none}
+  .ba .knob{position:absolute;top:50%;left:var(--pos);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.3);pointer-events:none}
+  .ba .lbl{position:absolute;top:12px;padding:4px 10px;border-radius:999px;background:rgba(20,33,61,.8);color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+  .ba .lbl.b{left:12px}.ba .lbl.a{right:12px;background:var(--accent)}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba input:focus-visible ~ .knob{outline:3px solid var(--accent)}
+  .ba-cap h3{font-size:20px;margin:16px 0 4px}
+  .ba-cap p{color:var(--ink-soft);font-size:16px}
+
   footer{background:#0e1830;color:#a9b4c8;padding:44px 0;font-size:15px}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
   footer a{color:#e2e8f0;text-decoration:none;margin-right:18px}
@@ -127,6 +142,7 @@
     <a href="#" class="logo">Estate<span>enhance</span></a>
     <nav>
       <a href="#demo">Demo</a>
+      <a href="#photos">Before &amp; after</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#free" class="btn">Get a free video</a>
@@ -181,6 +197,60 @@
       </blockquote>
       <script async src="https://www.instagram.com/embed.js"></script>
     </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap center">
+    <h2>Better photos make better videos</h2>
+    <p class="lead">Before your video is made, we can also polish the photos themselves. Drag the slider on each image to compare.</p>
+    <div class="ba-grid">
+      <div>
+        <div class="ba">
+          <img class="after" src="img/staging-after.jpg" alt="Virtual staging, after editing" loading="lazy">
+          <img class="before" src="img/staging-before.jpg" alt="Virtual staging, before editing" loading="lazy">
+          <span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="line"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Virtual staging">
+          <div class="knob">&#8596;</div>
+        </div>
+        <div class="ba-cap"><h3>Virtual staging</h3><p>Empty rooms are hard to picture. We add realistic furniture and decor so buyers can see how the space lives.</p></div>
+      </div>
+      <div>
+        <div class="ba">
+          <img class="after" src="img/twilight-after.jpg" alt="Day to twilight, after editing" loading="lazy">
+          <img class="before" src="img/twilight-before.jpg" alt="Day to twilight, before editing" loading="lazy">
+          <span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="line"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Day to twilight">
+          <div class="knob">&#8596;</div>
+        </div>
+        <div class="ba-cap"><h3>Day to twilight</h3><p>Turn a daytime exterior into a warm evening shot with glowing windows and a colorful sky.</p></div>
+      </div>
+      <div>
+        <div class="ba">
+          <img class="after" src="img/hdr-after.jpg" alt="HDR and window views, after editing" loading="lazy">
+          <img class="before" src="img/hdr-before.jpg" alt="HDR and window views, before editing" loading="lazy">
+          <span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="line"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: HDR and window views">
+          <div class="knob">&#8596;</div>
+        </div>
+        <div class="ba-cap"><h3>HDR and window views</h3><p>Balanced light inside, with the outdoor view restored in every window instead of blown-out white.</p></div>
+      </div>
+      <div>
+        <div class="ba">
+          <img class="after" src="img/declutter-after.jpg" alt="Declutter and object removal, after editing" loading="lazy">
+          <img class="before" src="img/declutter-before.jpg" alt="Declutter and object removal, before editing" loading="lazy">
+          <span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="line"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: Declutter and object removal">
+          <div class="knob">&#8596;</div>
+        </div>
+        <div class="ba-cap"><h3>Declutter and object removal</h3><p>We remove clutter, personal items and distractions so the room looks clean and move-in ready.</p></div>
+      </div>
+    </div>
+    <p style="margin-top:36px;color:var(--ink-soft)">Need photo editing on its own? <a href="#free" style="color:var(--accent-dark);font-weight:600">Ask us for a quote.</a></p>
   </div>
 </section>
 
@@ -346,5 +416,14 @@
   </div>
 </footer>
 
+
+<script>
+{
+  for (const r of document.querySelectorAll('.ba input')) {
+    const box = r.closest('.ba');
+    r.addEventListener('input', () => box.style.setProperty('--pos', r.value + '%'));
+  }
+}
+</script>
 </body>
 </html>
