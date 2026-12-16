@@ -1,0 +1,252 @@
+/**
+ * Estateenhance order system (Google Apps Script, bound to the "Estateenhance Orders" sheet).
+ *
+ * What it does:
+ *  - doGet  ?c=CODE  -> returns the client's name/email so the order page can prefill it.
+ *  - doPost          -> saves each website order to the "Orders" tab and emails you.
+ *  - Menu "Estateenhance" in the sheet:
+ *      * Set up tabs            (run once)
+ *      * Add client link        (creates a code + personal order link for a client)
+ *      * Build invoices for last month (creates PDF invoices in Drive; it NEVER emails anyone)
+ *
+ * Nothing in this script sends invoices or emails to clients.
+ */
+
+var SITE = 'https://estateenhance.github.io/order.html';
+var NOTIFY_EMAIL = 'estateenhance@gmail.com';
+var INVOICE_FOLDER = 'Estateenhance invoices';
+
+var PRICES = [
+  ['video',     'Listing video (about 1:20)', 35,  'video'],
+  ['free',      'First listing video (free)', 0,   'video'],
+  ['pack5',     '5-video pack',               149, 'pack'],
+  ['hdr',       'HDR photo editing',          0.5, 'photo'],
+  ['staging',   'Virtual staging',            5,   'photo'],
+  ['twilight',  'Day to twilight',            5,   'photo'],
+  ['declutter', 'Declutter / object removal', 5,   'photo'],
+  ['reno',      'Virtual renovation',         10,  'photo']
+];
+
+var ORDER_HEADERS = ['Order ID', 'Received', 'Client code', 'Name', 'Email', 'Brokerage',
+  'Property address', 'Photos link', 'Items', 'Total ($)', 'Notes', 'Status', 'Delivered on', 'Invoiced (month)'];
+var CLIENT_HEADERS = ['Client code', 'Name', 'Email', 'Brokerage', 'Order link', 'Pays', 'Added'];
+var INVOICE_HEADERS = ['Invoice no.', 'Month', 'Client code', 'Name', 'Email', 'Orders', 'Total ($)', 'PDF', 'Sent?', 'Paid?'];
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Estateenhance')
+    .addItem('Set up tabs', 'setup')
+    .addItem('Add client link', 'addClientPrompt')
+    .addItem('Build invoices for last month', 'buildInvoicesLastMonth')
+    .addToUi();
+}
+
+/* ---------- Setup ---------- */
+
+function setup() {
+  var ss = SpreadsheetApp.getActive();
+  if (!ss.getSheetByName('Orders')) ss.getSheets()[0].setName('Orders');
+  ensureSheet_(ss, 'Orders', ORDER_HEADERS);
+  var clients = ensureSheet_(ss, 'Clients', CLIENT_HEADERS);
+  var prices = ensureSheet_(ss, 'Prices', ['Service id', 'Service', 'Price ($)', 'Unit']);
+  ensureSheet_(ss, 'Invoices', INVOICE_HEADERS);
+  if (prices.getLastRow() < 2) prices.getRange(2, 1, PRICES.length, 4).setValues(PRICES);
+  if (clients.getLastRow() < 2) addClient_('TEST01', 'Test Client', NOTIFY_EMAIL, 'Test Brokerage', 'End of month');
+  var orders = ss.getSheetByName('Orders');
+  var rule = SpreadsheetApp.newDataValidation().requireValueInList(['New', 'In progress', 'Delivered', 'Cancelled'], true).build();
+  orders.getRange('L2:L').setDataValidation(rule);
+}
+
+function ensureSheet_(ss, name, headers) {
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#14213d').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+/* ---------- Clients ---------- */
+
+function addClientPrompt() {
+  var ui = SpreadsheetApp.getUi();
+  var name = ui.prompt('Client name').getResponseText().trim();
+  if (!name) return;
+  var email = ui.prompt('Client email').getResponseText().trim();
+  var brokerage = ui.prompt('Brokerage (optional)').getResponseText().trim();
+  var c = addClient_(newCode_(name), name, email, brokerage, 'End of month');
+  ui.alert('Personal order link for ' + name + ':\n\n' + c.link);
+}
+
+function addClient_(code, name, email, brokerage, pays) {
+  var sh = SpreadsheetApp.getActive().getSheetByName('Clients');
+  var link = SITE + '?c=' + code;
+  sh.appendRow([code, name, email, brokerage || '', link, pays || 'End of month', new Date()]);
+  return { code: code, link: link };
+}
+
+function newCode_(name) {
+  var letters = (name || 'CL').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'CL';
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code;
+  do {
+    code = letters + '-';
+    for (var i = 0; i < 4; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+  } while (findClient_(code));
+  return code;
+}
+
+function findClient_(code) {
+  var sh = SpreadsheetApp.getActive().getSheetByName('Clients');
+  if (!sh || sh.getLastRow() < 2) return null;
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]).toUpperCase() === String(code).toUpperCase()) {
+      return { code: rows[i][0], name: rows[i][1], email: rows[i][2], brokerage: rows[i][3] };
+    }
+  }
+  return null;
+}
+
+function findClientByEmail_(email) {
+  var sh = SpreadsheetApp.getActive().getSheetByName('Clients');
+  if (!email || sh.getLastRow() < 2) return null;
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][2]).toLowerCase() === String(email).toLowerCase()) return { code: rows[i][0] };
+  }
+  return null;
+}
+
+/* ---------- Web app ---------- */
+
+function doGet(e) {
+  var code = (e && e.parameter && e.parameter.c) || '';
+  var c = code ? findClient_(code) : null;
+  var out = c ? { ok: true, name: c.name, email: c.email, brokerage: c.brokerage } : { ok: false };
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var p = e.parameter || {};
+    if (p._honey) return json_({ ok: true });
+    var ss = SpreadsheetApp.getActive();
+
+    var items = [];
+    try { items = JSON.parse(p.items_json || '[]'); } catch (err) { items = []; }
+    var priceMap = {};
+    ss.getSheetByName('Prices').getRange(2, 1, PRICES.length, 3).getValues().forEach(function (r) { priceMap[r[0]] = r[2]; });
+    var total = 0, quote = false;
+    var text = items.map(function (it) {
+      var qty = Math.max(1, parseInt(it.qty, 10) || 1);
+      var price = priceMap[it.id];
+      if (price === '' || price === undefined) { quote = true; return qty + ' x ' + it.name + ' (quote)'; }
+      total += price * qty;
+      return qty + ' x ' + it.name + ' @ $' + price;
+    }).join('\n') || (p.items || '');
+
+    var code = String(p.client_code || '').toUpperCase();
+    var isNew = false;
+    if (!code || !findClient_(code)) {
+      var existing = findClientByEmail_(p.email);
+      if (existing) code = existing.code;
+      else { code = newCode_(p.name); addClient_(code, p.name, p.email, p.brokerage, 'Ask'); isNew = true; }
+    }
+
+    var id = 'EE-' + Utilities.formatDate(new Date(), 'America/New_York', 'yyMMdd') + '-' + Math.floor(1000 + Math.random() * 9000);
+    ss.getSheetByName('Orders').appendRow([id, new Date(), code, p.name, p.email, p.brokerage || '',
+      p.property_address || '', p.photos_link || '', text, quote ? '' : total, p.notes || '', 'New', '', '']);
+
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      subject: 'New order ' + id + ' - ' + (p.name || '') + (isNew ? ' (NEW CLIENT)' : ''),
+      body: 'Order: ' + id + '\nClient: ' + p.name + ' <' + p.email + '> code ' + code +
+        (isNew ? '\nNEW CLIENT. Personal order link: ' + SITE + '?c=' + code : '') +
+        '\nAddress: ' + (p.property_address || '') + '\nPhotos: ' + (p.photos_link || '') +
+        '\n\n' + text + '\n\nTotal: $' + total + (quote ? ' + quote' : '') +
+        '\n\nNotes: ' + (p.notes || '-') + '\n\nOrders sheet: ' + ss.getUrl()
+    });
+    return json_({ ok: true, id: id, code: code });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- Monthly invoices (drafts only, never emailed) ---------- */
+
+function buildInvoicesLastMonth() {
+  var now = new Date();
+  buildInvoices_(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+}
+
+function buildInvoices_(monthStart) {
+  var ss = SpreadsheetApp.getActive();
+  var tz = ss.getSpreadsheetTimeZone();
+  var monthEnd = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 1);
+  var label = Utilities.formatDate(monthStart, tz, 'yyyy-MM');
+  var orders = ss.getSheetByName('Orders');
+  if (orders.getLastRow() < 2) { SpreadsheetApp.getUi().alert('No orders yet.'); return; }
+  var data = orders.getRange(2, 1, orders.getLastRow() - 1, ORDER_HEADERS.length).getValues();
+
+  var byClient = {};
+  data.forEach(function (r, i) {
+    var delivered = r[12] instanceof Date ? r[12] : null;
+    if (r[11] !== 'Delivered' || !delivered || delivered < monthStart || delivered >= monthEnd || r[13]) return;
+    (byClient[r[2]] = byClient[r[2]] || []).push({ row: i + 2, r: r });
+  });
+  var codes = Object.keys(byClient);
+  if (!codes.length) { SpreadsheetApp.getUi().alert('No delivered, uninvoiced orders in ' + label + '.'); return; }
+
+  var folder = getFolder_(INVOICE_FOLDER, DriveApp.getRootFolder());
+  var monthFolder = getFolder_(label, folder);
+  var invSheet = ss.getSheetByName('Invoices');
+  var made = [];
+
+  codes.forEach(function (code, n) {
+    var list = byClient[code];
+    var first = list[0].r;
+    var no = 'INV-' + label.replace('-', '') + '-' + ('0' + (n + 1)).slice(-2);
+    var total = list.reduce(function (a, o) { return a + (Number(o.r[9]) || 0); }, 0);
+
+    var doc = DocumentApp.create(no + ' ' + first[3]);
+    var b = doc.getBody();
+    b.appendParagraph('Estateenhance').setHeading(DocumentApp.ParagraphHeading.TITLE);
+    b.appendParagraph('AI listing videos and real estate photo editing\n' + NOTIFY_EMAIL);
+    b.appendParagraph('INVOICE ' + no).setHeading(DocumentApp.ParagraphHeading.HEADING1);
+    b.appendParagraph('Date: ' + Utilities.formatDate(new Date(), tz, 'MMMM d, yyyy') +
+      '\nPeriod: ' + Utilities.formatDate(monthStart, tz, 'MMMM yyyy') +
+      '\nBill to: ' + first[3] + (first[5] ? ', ' + first[5] : '') + '\n' + first[4]);
+    var rows = [['Date', 'Order', 'Property', 'Items', 'Amount']];
+    list.forEach(function (o) {
+      rows.push([Utilities.formatDate(o.r[12], tz, 'MMM d'), o.r[0], String(o.r[6]), String(o.r[8]),
+        o.r[9] === '' ? 'Quote' : '$' + Number(o.r[9]).toFixed(2)]);
+    });
+    rows.push(['', '', '', 'TOTAL', '$' + total.toFixed(2)]);
+    var t = b.appendTable(rows);
+    t.getRow(0).editAsText().setBold(true);
+    t.getRow(rows.length - 1).editAsText().setBold(true);
+    b.appendParagraph('Payment due within 7 days.');
+    b.appendParagraph('How to pay: [PAYMENT DETAILS TO BE ADDED]');
+    b.appendParagraph('Thank you for your business!');
+    doc.saveAndClose();
+
+    var pdf = monthFolder.createFile(DriveApp.getFileById(doc.getId()).getAs('application/pdf')).setName(no + ' ' + first[3] + '.pdf');
+    DriveApp.getFileById(doc.getId()).moveTo(monthFolder);
+    invSheet.appendRow([no, label, code, first[3], first[4], list.map(function (o) { return o.r[0]; }).join(', '),
+      total, pdf.getUrl(), 'No', 'No']);
+    list.forEach(function (o) { orders.getRange(o.row, 14).setValue(label); });
+    made.push(no + ' ' + first[3] + ': $' + total.toFixed(2));
+  });
+
+  SpreadsheetApp.getUi().alert('Draft invoices created in Drive (' + INVOICE_FOLDER + '/' + label + '). Nothing was sent.\n\n' + made.join('\n'));
+}
+
+function getFolder_(name, parent) {
+  var it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
