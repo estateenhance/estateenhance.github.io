@@ -65,7 +65,7 @@
       <div id="items"></div>
       <button type="button" class="add" id="add">+ Add another service</button>
       <div class="total"><span>Estimated total</span><b id="total">$0</b></div>
-      <p class="note" id="quote-note" style="display:none">Virtual renovation is quoted per project. We will confirm the price by email before we start.</p>
+      <p class="note" id="quote-note" style="display:none">We will confirm the price by email before we start.</p>
     </fieldset>
 
     <fieldset>
@@ -112,7 +112,7 @@
     {id:'staging', name:'Virtual staging',            price:5,   unit:'photo'},
     {id:'twilight',name:'Day to twilight',            price:5,   unit:'photo'},
     {id:'declutter',name:'Declutter / object removal',price:5,   unit:'photo'},
-    {id:'reno',    name:'Virtual renovation',         price:null,unit:'photo'}
+    {id:'reno',    name:'Virtual renovation',         price:10,  unit:'photo'}
   ];
   const ENDPOINT = (window.EE_CONFIG && window.EE_CONFIG.endpoint) || '';
   const $ = id => document.getElementById(id);
